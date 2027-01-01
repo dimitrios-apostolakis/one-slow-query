@@ -1,0 +1,99 @@
+{
+  "recordedAt": "2026-12-31T02:18:34.897811722+02:00",
+  "machine": {
+    "cpuCores": 12,
+    "cpuThreads": 24,
+    "memoryGb": 32,
+    "system": "Linux"
+  },
+  "settings": {
+    "customers": 1000,
+    "arrivalSeconds": 20,
+    "paymentLimitMs": 8000,
+    "databaseCores": 2,
+    "paymentConnections": 10,
+    "storedPayments": 2000000,
+    "k6": "v2.3.0",
+    "postgres": "18.7"
+  },
+  "slow": {
+    "shown": 3,
+    "paid": 67,
+    "failed": 933,
+    "payP50Ms": 8001,
+    "payP95Ms": 8003,
+    "payMaxMs": 8021,
+    "productsP95Ms": 90,
+    "orderP95Ms": 92,
+    "lengthMs": 28060,
+    "repeats": [
+      {
+        "paid": 68,
+        "failed": 932,
+        "payP95Ms": 8003,
+        "productsFailed": 0,
+        "ordersRefused": 0
+      },
+      {
+        "paid": 66,
+        "failed": 934,
+        "payP95Ms": 8002,
+        "productsFailed": 0,
+        "ordersRefused": 0
+      },
+      {
+        "paid": 67,
+        "failed": 933,
+        "payP95Ms": 8003,
+        "productsFailed": 0,
+        "ordersRefused": 0
+      }
+    ],
+    "query": {
+      "sql": "SELECT count(*), coalesce(sum(amount_cents), 0)::bigint FROM payments WHERE customer_id::text = $1",
+      "rowsRead": 2000999,
+      "rowsFound": 20,
+      "ms": 112.43
+    }
+  },
+  "fixed": {
+    "shown": 2,
+    "paid": 1000,
+    "failed": 0,
+    "payP50Ms": 2,
+    "payP95Ms": 2,
+    "payMaxMs": 9,
+    "productsP95Ms": 2,
+    "orderP95Ms": 1,
+    "lengthMs": 20009,
+    "repeats": [
+      {
+        "paid": 1000,
+        "failed": 0,
+        "payP95Ms": 2,
+        "productsFailed": 0,
+        "ordersRefused": 0
+      },
+      {
+        "paid": 1000,
+        "failed": 0,
+        "payP95Ms": 2,
+        "productsFailed": 0,
+        "ordersRefused": 0
+      },
+      {
+        "paid": 1000,
+        "failed": 0,
+        "payP95Ms": 2,
+        "productsFailed": 0,
+        "ordersRefused": 0
+      }
+    ],
+    "query": {
+      "sql": "SELECT count(*), coalesce(sum(amount_cents), 0)::bigint FROM payments WHERE customer_id = $1",
+      "rowsRead": 20,
+      "rowsFound": 20,
+      "ms": 0.24
+    }
+  }
+}

@@ -1,0 +1,21 @@
+[package]
+name = "demo-shop"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[dependencies]
+axum = "=0.8.9"
+deadpool-postgres = "=0.15.0"
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = "=1.0.158"
+tokio = { version = "=1.55.1", features = ["macros", "net", "rt-multi-thread", "signal", "time"] }
+tokio-postgres = "=0.7.19"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
